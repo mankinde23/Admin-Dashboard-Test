@@ -196,7 +196,6 @@
     </div>
   {/if}
 </main>
-
 <style>
   :global(*) {
     box-sizing: border-box;
@@ -207,10 +206,10 @@
     font-family: "Segoe UI", system-ui, sans-serif;
     background: #f8fafc;
     color: #1e293b;
-    transition:
-      background 0.3s,
-      color 0.3s;
+    min-height: 100vh;
   }
+
+
 
   :global(.dark) {
     background: #0f172a;
@@ -218,57 +217,70 @@
   }
 
   .wrapper {
-    max-width: 1000px;
-    margin: 2rem auto;
-    padding: 0 1rem;
-    padding: 2rem;
+    width: 100%;
+    min-height: 100vh;
+    padding: 1rem;
+    margin: 0;
+  }
+
+  @media (min-width: 640px) {
+    .wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
   }
 
   header {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+    gap: 1rem;
     align-items: center;
-
-    /* margin-bottom: 2rem;
-    margin-top: 2rem; */
+    text-align: center;
+    margin-bottom: 2rem;
   }
 
   h1 {
-    font-size: 2.2rem;
+    font-size: 2rem;
     font-weight: 700;
     color: #1e293b;
-    margin-right: 1rem;
+    margin: 0;
   }
-  .dark h1 {
-    color: #f1f5f9;
-  }
+  .dark h1 { color: #f1f5f9; }
 
   .controls {
     display: flex;
-    gap: 1rem;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  @media (min-width: 640px) {
+    header {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+    }
+    .controls { justify-content: flex-end; }
   }
 
   .toggle-theme,
   .add-btn,
   .save {
-    padding: 0.7rem 1.4rem;
+    padding: 0.7rem 1.3rem;
     border: none;
-    border-radius: 8px;
-    font-weight: 600 1rem/1 system-ui;
+    border-radius: 10px;
+    font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s;
+    font-size: 0.95rem;
   }
 
-  .add-btn,
-  .save {
+  .add-btn, .save {
     background: #3b82f6;
     color: white;
   }
-  .add-btn:hover,
-  .save:hover {
-    background: #2563eb;
-    transform: translateY(-1px);
-  }
+  .add-btn:hover, .save:hover { background: #2563eb; }
 
   .toggle-theme {
     background: #e2e8f0;
@@ -281,8 +293,7 @@
 
   .search {
     width: 100%;
-    max-width: 500px;
-    padding: 0.9rem 1.2rem;
+    padding: 0.9rem 1rem;
     font-size: 1rem;
     border: 2px solid #e2e8f0;
     border-radius: 12px;
@@ -291,7 +302,7 @@
   .search:focus {
     outline: none;
     border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    box-shadow: 0 0 0 4px rgba(59,130,246,0.2);
   }
   .dark .search {
     background: #1e293b;
@@ -302,21 +313,24 @@
   .table-container {
     background: white;
     border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
-  .dark .table-container {
-    background: #1e293b;
-  }
+  .dark .table-container { background: #1e293b; }
 
   table {
     width: 100%;
     border-collapse: collapse;
   }
+
+  th, td {
+    padding: 1rem;
+    text-align: left;
+  }
+
   th {
     background: #f1f5f9;
-    padding: 1.2rem;
-    text-align: left;
     font-weight: 600;
     color: #334155;
   }
@@ -326,12 +340,12 @@
   }
 
   td {
-    padding: 1.2rem;
     border-bottom: 1px solid #e2e8f0;
   }
   .dark td {
     border-color: #334155;
   }
+
   tr:hover {
     background: #f8fafc;
   }
@@ -340,43 +354,30 @@
   }
 
   .badge {
-    padding: 0.4rem 0.9rem;
+    padding: 0.35rem 0.8rem;
     border-radius: 2rem;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     font-weight: 600;
   }
-  .admin {
-    background: #f3e8ff;
-    color: #9333ea;
-  }
-  .editor {
-    background: #dbeafe;
-    color: #1d4ed8;
-  }
-  .viewer {
-    background: #f3f4f6;
-    color: #4b5563;
-  }
+  .admin  { background: #f3e8ff; color: #9333ea; }
+  .editor { background: #dbeafe; color: #1d4ed8; }
+  .viewer { background: #f3f4f6; color: #4b5563; }
 
   .action {
-    padding: 0.4rem 0.8rem;
+    padding: 0.5rem 0.9rem;
     border: none;
-    border-radius: 6px;
+    border-radius: 8px;
     cursor: pointer;
     font-size: 0.9rem;
+    font-weight: 500;
   }
-  .edit {
-    background: #dbeafe;
-    color: #1d4ed8;
-  }
-  .delete {
-    background: #fee2e2;
-    color: #dc2626;
-  }
+  .edit   { background: #dbeafe; color: #1d4ed8; }
+
+  .delete { background: #fee2e2; color: #dc2626;   }
 
   .no-data {
     text-align: center;
-    padding: 3rem;
+    padding: 4rem 1rem;
     color: #94a3b8;
     font-style: italic;
   }
@@ -384,49 +385,40 @@
   .overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.7);
+    background: rgba(0,0,0,0.75);
     display: flex;
     align-items: center;
     justify-content: center;
-    animation: fade 0.3s;
+    padding: 1rem;
   }
 
   .modal {
     background: white;
-    padding: 2.5rem;
+    padding: 2rem;
     border-radius: 16px;
-    width: 90%;
+    width: 95%;
     max-width: 500px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-    animation: pop 0.4s ease-out;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.25);
   }
-  .dark .modal {
-    background: #1e293b;
-  }
+  .dark .modal { background: #1e293b; }
 
   .modal h2 {
     margin: 0 0 1.5rem;
-    font-size: 1.8rem;
+    font-size: 1.7rem;
     color: #1e293b;
+    text-align: center;
   }
-  .dark .modal h2 {
-    color: #f1f5f9;
-  }
+  .dark .modal h2 { color: #f1f5f9; }
 
-  .modal label {
-    display: block;
-    margin-bottom: 1.4rem;
-  }
+  .modal label { display: block; margin-bottom: 1.3rem; }
   .modal span {
+    display: block;
     margin-bottom: 0.5rem;
     font-weight: 600;
     color: #475569;
   }
-  .dark .modal span {
-    color: #cbd5e1;
-  }
+  .dark .modal span { color: #cbd5e1; }
 
-  /* Now inputs perfectly respect the modal padding */
   .modal input,
   .modal select {
     width: 100%;
@@ -439,8 +431,10 @@
   .modal select:focus {
     outline: none;
     border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    box-shadow: 0 0 0 4px rgba(59,130,246,0.25);
   }
+
+
   .dark .modal input,
   .dark .modal select {
     background: #334155;
@@ -450,27 +444,9 @@
 
   .form-actions {
     display: flex;
-    justify-content: flex-end;
     gap: 1rem;
+    justify-content: flex-end;
     margin-top: 1.5rem;
-  }
-
-  @keyframes fade {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-  @keyframes pop {
-    from {
-      opacity: 0;
-      transform: scale(0.9);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
+    flex-wrap: wrap;
   }
 </style>
